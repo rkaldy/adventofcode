@@ -14,7 +14,8 @@ func main() {
 	}
 	in, _ := os.Open(infile)
 
-	var v [9]int
+    var i int
+	var v = make([]float64, 9)
 	for {
 		_, err := fmt.Fscanf(in, "%d,", &i)
 		if err == io.EOF {
@@ -33,9 +34,9 @@ func main() {
 		0,0,0,0,0,0,1,0,0,
 		1,0,0,0,0,0,0,1,0,
 		0,0,0,0,0,0,0,0,1,
-		1,0,0,0,0,0,0,0,0
-	})
-	Vt := mat.Mul(mat.Pow(A, 18), V)
-	println(mat.Sum(Vt))
-	fmt.Println(Vt)
+		1,0,0,0,0,0,0,0,0 })
+
+    A.Pow(A, 80)
+    V.Mul(A, V)
+	println(int(mat.Sum(V)))
 }
