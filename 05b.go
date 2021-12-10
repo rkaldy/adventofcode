@@ -11,7 +11,7 @@ const Size = 1000
 func main() {
 	infile := "05.in"
 	if len(os.Args) == 2 && os.Args[1] == "test" {
-		infile = "test.in"
+		infile = "05.test.in"
 	}
 	in, _ := os.Open(infile)
 

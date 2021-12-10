@@ -11,7 +11,7 @@ import (
 func main() {
 	infile := "03.in"
 	if len(os.Args) == 2 && os.Args[1] == "test" {
-		infile = "test.in"
+		infile = "03.test.in"
 	}
 	in, _ := os.Open(infile)
 	

@@ -9,9 +9,10 @@ import (
 func main() {
 	infile := "02.in"
 	if len(os.Args) == 2 && os.Args[1] == "test" {
-		infile = "test.in"
+		infile = "02.test.in"
 	}
 	in, _ := os.Open(infile)
+
 	var dir string
 	var off int
 	aim := 0

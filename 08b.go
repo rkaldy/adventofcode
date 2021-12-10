@@ -40,7 +40,7 @@ func main() {
 
 	infile := "08.in"
 	if len(os.Args) == 2 && os.Args[1] == "test" {
-		infile = "test.in"
+		infile = "08.test.in"
 	}
 	in, _ := os.Open(infile)
 	reader := bufio.NewReader(in)

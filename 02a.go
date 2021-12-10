@@ -7,7 +7,12 @@ import (
 )
 
 func main() {
-	in, _ := os.Open("02.in")
+	infile := "02.in"
+	if len(os.Args) == 2 && os.Args[1] == "test" {
+		infile = "02.test.in"
+	}
+	in, _ := os.Open(infile)
+
 	var dir string
 	var off int
 	x := 0

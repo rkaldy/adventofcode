@@ -12,7 +12,7 @@ const Size int = 100
 func main() {
 	infile := "09.in"
 	if len(os.Args) == 2 && os.Args[1] == "test" {
-		infile = "test.in"
+		infile = "09.test.in"
 	}
 	in, _ := os.Open(infile)
 	reader := bufio.NewReader(in)

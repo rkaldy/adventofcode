@@ -17,7 +17,7 @@ type Mapping struct {
 func main() {
 	infile := "04.in"
 	if len(os.Args) == 2 && os.Args[1] == "test" {
-		infile = "test.in"
+		infile = "04.test.in"
 	}
 	in, _ := os.Open(infile)
 	reader := bufio.NewReader(in)

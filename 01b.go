@@ -7,7 +7,12 @@ import (
 )
 
 func main() {
-	in, _ := os.Open("01.in")
+	infile := "01.in"
+	if len(os.Args) == 2 && os.Args[1] == "test" {
+		infile = "01.test.in"
+	}
+	in, _ := os.Open(infile)
+
 	var depth [3]int
 	var old int
 	var i, count int
