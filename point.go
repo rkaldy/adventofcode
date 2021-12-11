@@ -1,19 +1,26 @@
 package main
 
 type Point struct {
-	X int
-	Y int
+	x int
+	y int
 }
 
 var dirs = []Point{ Point{1, 0}, Point{0, 1}, Point{-1, 0}, Point{0, -1} }
+var ddirs = []Point{ Point{1, 0}, Point{1, 1}, Point{0, 1}, Point{-1, 1}, Point{-1, 0}, Point{-1, -1}, Point{0, -1}, Point{1, -1} }
 
 func (p *Point) Add(q Point) {
-	p.X += q.X
-	p.Y += q.Y
+	p.x += q.x
+	p.y += q.y
 }
 
 func (p Point) Dir(d int) (ret Point) {
-	ret.X = p.X + dirs[d].X
-	ret.Y = p.Y + dirs[d].Y
+	ret.x = p.x + dirs[d].x
+	ret.y = p.y + dirs[d].y
+	return
+}
+
+func (p Point) DDir(d int) (ret Point) {
+	ret.x = p.x + ddirs[d].x
+	ret.y = p.y + ddirs[d].y
 	return
 }

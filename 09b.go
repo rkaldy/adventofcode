@@ -15,15 +15,15 @@ const Size = 1000
 
 
 func get(b *bit.Set, pt Point) bool {
-	return b.Contains(pt.Y * (Size+2) + pt.X)
+	return b.Contains(pt.y * (Size+2) + pt.x)
 }
 
 func set(b *bit.Set, pt Point) {
-	b.Add(pt.Y * (Size+2) + pt.X)
+	b.Add(pt.y * (Size+2) + pt.x)
 }
 
 func del(b *bit.Set, pt Point) {
-	b.Delete(pt.Y * (Size+2) + pt.X)
+	b.Delete(pt.y * (Size+2) + pt.x)
 }
 
 func printb(b *bit.Set) {
@@ -82,24 +82,24 @@ func main() {
 	
 	var b bit.Set
 	var pt Point
-	pt.Y = 1
+	pt.y = 1
 	for {
 		line, err := reader.ReadString('\n')		
 		if err == io.EOF {
 			break
 		}
 		line = strings.TrimRight(line, "\n")
-		for pt.X = 1; pt.X <= len(line); pt.X++ {
-			if line[pt.X - 1] != '9' {
+		for pt.x = 1; pt.x <= len(line); pt.x++ {
+			if line[pt.x - 1] != '9' {
 				set(&b, pt)
 			}
 		}
-		pt.Y++
+		pt.y++
 	}
 
 	var largest = []int{ 0, 0, 0 }
-	for pt.Y = 1; pt.Y <= Size; pt.Y++ {
-		for pt.X = 1; pt.X <= Size; pt.X++ {
+	for pt.y = 1; pt.y <= Size; pt.y++ {
+		for pt.x = 1; pt.x <= Size; pt.x++ {
 			if get(&b, pt) {
 				area := bfs(&b, pt)
 				checkArea(area, largest)
