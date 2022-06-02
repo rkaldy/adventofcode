@@ -1,0 +1,31 @@
+#!/usr/bin/python3
+
+import sys, numpy
+from collections import defaultdict
+from intcode import *
+from pylib.point import *
+ 
+
+comp = Intcode()
+b = defaultdict(int)
+p, d = Point(0, 0), 0
+
+ci = 1
+while not comp.stopped:
+    co, t = comp.runInter(ci)
+    b[p] = co
+    #print(c, t, p, d, len(b), b)
+    if t == 0:
+        d = (d + 1) % 4
+    else:
+        d = (d - 1) % 4
+    p += DIR[d]
+    if p in b:
+        ci = b[p]
+    else:
+        ci = 0
+
+for y in range(10, -10, -1):
+    for x in range(40):
+        print("*" if b[Point(x, y)] == 1 else " ", end="")
+    print()

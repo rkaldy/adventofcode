@@ -1,0 +1,26 @@
+#!/usr/bin/python3
+
+import sys, numpy as np
+from intcode import *
+    
+o = Intcode.compute()
+s = 0
+ex = 0
+ey = 0
+b = [0]*45*26
+TILES=[ " ", "█", "#", "_", "o" ]
+
+
+for i in range(len(o)//3):
+    b[o[i*3+1] * 45 + o[i*3]] = TILES[o[i*3+2]]
+    x = max(o[i*3], ex)
+    y = max(o[i*3+1], ey)
+    if o[i*3+2] == 2:
+        s += 1
+
+for y in range(26):
+    for x in range(45):
+        print(b[y*45+x], end="")
+    print()
+
+print(s, ex, ey)

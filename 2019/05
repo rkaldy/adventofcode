@@ -1,0 +1,7 @@
+#!/usr/bin/python3
+
+import sys, numpy
+from intcode import Intcode
+
+code = [int(s) for s in sys.stdin.readline().strip().split(",")]
+print(Intcode.run(code, 1))

@@ -1,0 +1,38 @@
+west
+south
+take pointer
+south
+take prime number
+west
+take coin
+east
+north
+north
+east
+south
+take festive hat
+north
+east
+south
+south
+take space heater
+south
+take astrolabe
+north
+north
+north
+north
+take wreath
+north
+west
+take dehydrated water
+north
+east
+drop wreath
+drop space heater
+drop coin
+drop pointer
+drop dehydrated water
+drop astrolabe
+drop festive hat
+drop prime number

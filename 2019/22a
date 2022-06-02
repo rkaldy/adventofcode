@@ -1,0 +1,28 @@
+#!/usr/bin/python3
+
+import sys, numpy as np
+from collections import defaultdict
+from recordclass import recordclass
+from pylib.point import *
+
+N = 10007
+d = list(range(N))
+
+for line in sys.stdin:
+    words = line.split(" ")
+    if words[1] == "into":
+        d.reverse()
+    elif words[0] == "cut":
+        m = int(words[1]) % N
+        d = d[m:] + d[:m]
+    elif words[1] == "with":
+        m = int(words[3])
+        e = [0] * N
+        for i in range(N):
+            e[(i*m) % N] = d[i]
+        d = e
+    #print(d)
+
+for i in range(N):
+    if d[i] == 2019:
+        print(i)

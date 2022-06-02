@@ -1,0 +1,37 @@
+#!/usr/bin/python3
+
+import sys, numpy as np
+from collections import defaultdict
+from recordclass import recordclass
+from intcode import *
+
+N = 50
+
+code = Intcode.readcode()
+nic = []
+for i in range(N):
+    nic.append(Intcode(code))
+    nic[i].pushInput(i)
+
+yset = set()
+while True:
+    r = set()
+    for i in range(N):
+        out = nic[i].runInter(-1)
+        for j in range(0, len(out), 3):
+            if out[j] == 255:
+                nat = out[j+1:j+3]
+                continue
+            nic[out[j]].pushInput(out[j+1])
+            nic[out[j]].pushInput(out[j+2])
+            r.add(out[j])
+    for i in range(N):
+        if i not in r:
+            nic[i].pushInput(-1)
+    if len(r) == 0:
+        print(nat)
+        if nat[1] in yset:
+            print(nat[1])
+            sys.exit(0)
+        yset.add(nat[1])
+        nic[0].pushInput(nat)

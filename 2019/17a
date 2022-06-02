@@ -1,0 +1,44 @@
+#!/usr/bin/python3
+
+import sys, numpy as np
+from intcode import *
+from pylib.point import *
+
+
+SCAFFOLD=ord('#')
+EMPTY=ord('.')
+ROBOT=[ord(c) for c in "^<v>"]
+
+o = Intcode.compute()
+
+b = [[]]
+x = 0
+y = 0
+for c in o:
+    x += 1
+    if c == 10:
+        print()
+        x = 0
+        y += 1
+        b.append([])
+    else:
+        print(chr(c), end="")
+        b[-1].append(c)
+b.pop()
+b.pop()
+
+ret = 0
+for y in range(len(b)):
+    for x in range(len(b[y])):
+        if b[y][x] == SCAFFOLD or b[y][x] in ROBOT:
+            p = Point(x, y)
+            intersect = True
+            for d in DIR:
+                q = p + d
+                if  q.y < 0 or q.y >= len(b) or q.x < 0 or q.x >= len(b[y]) or b[q.y][q.x] == EMPTY:
+                    intersect = False
+                    break
+            if intersect:
+                ret += x * y
+
+print(ret)

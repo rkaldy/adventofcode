@@ -1,0 +1,36 @@
+#!/usr/bin/python3
+
+import sys, numpy as np
+from pylib.math import *
+
+op = []
+ov = []
+for line in sys.stdin:
+    op.append([int(s.lstrip("xyz=")) for s in line.strip("<>\n").split(", ")])
+    ov.append([0, 0, 0])
+N = len(op)
+
+s = [0] * 3
+
+for d in range(3):
+    dp = [op[i][d] for i in range(N)]
+    dv = [ov[i][d] for i in range(N)]
+    p = dp.copy()
+    v = dv.copy()
+    while True:
+        s[d] += 1
+    
+        for i in range(N):
+            for j in range(N):
+                if p[i] > p[j]:
+                    v[i] -= 1
+                elif p[i] < p[j]:
+                    v[i] += 1
+
+        for i in range(N):
+            p[i] += v[i]
+
+        if p == dp and v == dv:
+            break
+
+print(lcm(s))

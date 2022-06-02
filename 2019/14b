@@ -1,0 +1,43 @@
+#!/usr/bin/python3
+
+import sys, math
+from collections import defaultdict
+from recordclass import recordclass
+from pylib.search import *
+from pylib.graph import *
+
+Out = recordclass("Out", "q inp")
+In = recordclass("In", "q name")
+
+rec = {}
+g = {}
+
+for line in sys.stdin:
+    inp, out = line.strip().split(" => ")
+    outq, outn = out.split(" ")
+    inps = []
+    for i in inp.split(", "):
+        j = i.split(" ")
+        inps.append(In(int(j[0]), j[1]))
+    rec[outn] = Out(int(outq), inps)
+    g[outn] = [i.name for i in inps]
+
+g["ORE"] = []
+order = topoSort("FUEL", lambda v: g[v])
+
+def compute(fuel):
+    stock = defaultdict(int)
+    need = defaultdict(int)
+    need["FUEL"] = fuel
+    for s in reversed(order[1:]):
+        if need[s] > stock[s]:
+            n = math.ceil((need[s] - stock[s]) / rec[s].q)
+            for t in rec[s].inp:
+                need[t.name] += n * t.q
+            stock[s] += n * rec[s].q
+        stock[s] -= need[s]
+        need.pop(s)
+    return need["ORE"]
+
+ORE = 1000000000000
+print(binsearch(lambda fuel: compute(fuel) - ORE, 0, greater=False, log=True))

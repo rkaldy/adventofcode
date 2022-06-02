@@ -1,0 +1,35 @@
+#!/usr/bin/python3
+
+import sys, math, numpy
+from collections import defaultdict
+from collections import OrderedDict
+from pylib.geometry import *
+
+y = 0
+A = []
+for line in sys.stdin:
+    line = line.strip()
+    for x in range(len(line)):
+        if line[x] == "#":
+            A.append(Point(x, y))
+    y += 1
+
+s = Point(37, 25)
+A.remove(s)
+
+M = defaultdict(list)
+d = Point(s.x, -1)
+for a in A:
+    ang = round(angle(d, s, a, True), 6)
+    M[ang].append(a)
+
+M = OrderedDict([(ang, sorted(M[ang], key=lambda a: dist(a, s), reverse=True)) for ang in sorted(M.keys())])
+
+i = 0
+while i < len(A):
+    for ang in M.keys():
+        if len(M[ang]) != 0:
+            i += 1
+            a = M[ang].pop()
+            if i == 200:
+                print(a.x*100+a.y)

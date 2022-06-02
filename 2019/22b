@@ -1,0 +1,35 @@
+#!/usr/bin/python3
+
+import sys, numpy as np
+from collections import defaultdict
+from recordclass import recordclass
+from pylib.math import *
+
+N = 119315717514047
+S = 101741582076661
+
+a = 1
+b = 0
+for line in sys.stdin.readlines():
+    words = line.split(" ")
+    if words[1] == "into":
+        a = -a % N
+        b = (-b-1) % N
+    elif words[0] == "cut":
+        m = int(words[1]) % N
+        b = (b - m) % N
+    elif words[1] == "with":
+        m = int(words[3])
+        a = (a * m) % N
+        b = (b * m) % N
+
+ax = 1
+bx = 0
+while S != 0:
+    if S % 2 == 1:
+        ax = (a * ax) % N
+        bx = (a * bx + b) % N
+    a, b = ((a * a) % N, (a * b + b) % N)
+    S //= 2
+
+print(((2020 - bx) * modinv(ax, N)) % N)

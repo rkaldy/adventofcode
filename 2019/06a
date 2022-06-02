@@ -1,0 +1,23 @@
+#!/usr/bin/python3
+
+import sys, numpy
+from collections import defaultdict
+from recordclass import recordclass
+
+graph = {}
+for line in sys.stdin:
+    a, b = line.strip().split(")")
+    graph[b] = a
+
+#print(graph)
+
+ret = 0
+for a in graph.keys():
+    while True:
+        a = graph[a]
+        ret += 1
+        if a == "COM":
+            break
+
+print(ret)
+

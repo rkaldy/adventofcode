@@ -1,0 +1,15 @@
+#!/usr/bin/python3
+
+import sys, numpy
+from collections import defaultdict
+from recordclass import recordclass
+
+mass = 0
+for line in sys.stdin:
+    m = int(line)
+    while True:
+        m = m // 3 - 2
+        if m <= 0:
+            break
+        mass += m
+print(mass)            

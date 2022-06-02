@@ -1,0 +1,26 @@
+cpy a b	
+dec b		7	6
+cpy a d		a	a-1	0	a
+cpy 0 a		0 	6 	0 	7
+cpy b c		0 	a-1	a-1	a
+inc a
+dec c
+jnz c -2
+dec d		a-1	a-1	0	a-1
+jnz d -5	a(a-1)	a-1	0	0
+dec b		
+cpy b c		a(a-1)	a-2 a-2 0
+cpy c d
+dec d		
+inc c
+jnz d -2
+tgl c		a(a-1)	a-2 2(a-2) 0
+cpy -16 c	a(a-1)	a-2	-16	0
+jnz 1 c
+cpy 99 c
+jnz 77 d
+inc a
+inc d
+jnz d -2
+inc c
+jnz c -5

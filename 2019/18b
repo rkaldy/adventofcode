@@ -1,0 +1,99 @@
+#!/usr/bin/python3
+
+import sys, numpy as np
+from recordclass import recordclass
+from pylib.point import *
+from copy import *
+
+Edge = recordclass("Edge", "len keys doors")
+State = recordclass("Field", "pos keys doors")
+
+def read():
+    b = []
+    n = {}
+    y = 0
+    for line in sys.stdin:
+        b.append(list(line.strip()))
+        y += 1
+
+    x = len(b[0]) // 2
+    y = len(b) // 2
+    b[y-1][x-1:x+2] = "1#2"
+    b[y][x-1:x+2]   = "###"
+    b[y+1][x-1:x+2] = "3#4"
+    
+    for y in range(len(b)):
+        for x in range(len(b[y])):
+            c = b[y][x]
+            if (c >= '1' and c <= '4') or (c >= 'a' and c <= 'z'):
+                n[c] = Point(x, y)
+    return b, n
+
+def search(b, start):
+    s = [State(start, 0, 0)]
+    u = set()
+    ret = {}
+    steps = 1
+    while len(s) != 0:
+        ns = []
+        for p in s:
+            u.add(p.pos)
+            for d in DIR:
+                q = State(p.pos + d, p.keys, p.doors)
+                if q.pos in u:
+                    continue
+                c = b[q.pos.y][q.pos.x]
+                if c == '#':
+                    continue
+                elif c >= 'A' and c <= 'Z':
+                    q.doors |= 1 << (ord(c) - ord('A'))
+                elif c >= 'a' and c <= 'z':
+                    ret[c] = Edge(steps, q.keys, q.doors)
+                    q.keys |= 1 << (ord(c) - ord('a'))
+                ns.append(q)
+        steps += 1
+        s = ns
+    return ret
+
+minsteps = 99999999
+tries = 0
+etaps = {}
+def go(state, path, keys, steps, total):
+    global minsteps, tries
+#    print(state, path, steps, keys)
+    
+    if len(path) == total:
+        print("FOUND: %s %i" % (str(path), steps))
+        minsteps = steps
+        return
+
+    for i, s in enumerate(state):
+        for k, e in g[s].items():
+#            print("  %s->%s: %i %i" % (s, k, e.len, e.doors))
+            m = 1 << (ord(k) - ord('a'))
+            nstate = list(state)
+            nstate[i] = k
+            nstate = "".join(nstate)
+            if keys & m:
+#                print("    used")
+                continue
+            if e.doors & keys != e.doors:
+#                print("    shut")
+                continue
+            if ~keys & e.keys:
+#                print("    key")
+                continue
+            if steps + e.len >= minsteps or ((nstate, keys) in etaps and etaps[(nstate, keys)] <= steps + e.len):
+#                print("    long")
+                continue
+            etaps[(nstate, keys)] = steps + e.len
+            go(nstate, path + [k], keys | m, steps + e.len, total)
+    
+b, n = read()
+
+g = {}
+for sn, p in n.items():
+    g[sn] = search(b, p)
+
+go("1234", [], 0, 0, len(n) - 4)
+print(minsteps)

@@ -1,0 +1,56 @@
+#!/usr/bin/python3
+
+import sys, numpy as np
+from collections import defaultdict
+from recordclass import recordclass
+from intcode import *
+from pylib.point import *
+from copy import *
+
+comp = Intcode()
+DIR = (None, Point(0, -1), Point(0, 1), Point(-1, 0), Point(1, 0))
+State = recordclass("State", "pos comp")
+
+def backtrack(init):
+    b = { Point(0, 0): 0 }
+    s = [ init ]
+    steps = 1
+    while True:
+        ns = []
+        #print("step=%i" % steps)
+        for p in s:
+            for d in range(1, 5):
+                if p.pos + DIR[d] in b:
+                    continue
+                pp = deepcopy(p)
+                pp.pos += DIR[d]
+                o = pp.comp.runInter(d)
+                #print("%i : %s->%s : %i" % (d, p.pos, pp.pos, o))
+                b[pp.pos] = o
+                if o == 2:
+                    ret = steps
+                if o != 0:
+                    ns.append(pp)
+        steps += 1
+        if len(ns) == 0:
+            return b, ret
+        s = ns
+
+b, ret = backtrack(State(Point(0, 0), comp))
+p = Point(0, 0)
+for p.y in range(-25, 20):
+    for p.x in range(-25, 20):
+        if p == Point(0, 0):
+            c = "@"
+        elif p not in b:
+            c = " "
+        elif b[p] == 0:
+            c = "#"
+        elif b[p] == 1:
+            c = "."
+        elif b[p] == 2:
+            c = "*"
+        print(c, end="")
+    print()
+
+print(ret)

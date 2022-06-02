@@ -1,0 +1,7 @@
+#!/usr/bin/python3
+
+from intcode import *
+
+robot = Intcode()
+out = robot.runAsc(file=sys.argv[1])
+print(out)

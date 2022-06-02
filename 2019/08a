@@ -1,0 +1,22 @@
+#!/usr/bin/python3
+
+import sys, numpy
+from collections import defaultdict
+
+W=25
+H=6
+
+px = [int(c) for c in sys.stdin.readline().strip()]
+sz = W * H
+layers = [px[i*sz:(i+1)*sz] for i in range(len(px) // sz)]
+
+min0 = sys.maxsize
+for l in layers:
+    s = defaultdict(int)
+    for p in l:
+        s[p] += 1
+    if s[0] < min0:
+        min0 = s[0]
+        ret = s[1] * s[2]
+
+print(ret)

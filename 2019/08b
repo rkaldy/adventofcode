@@ -1,0 +1,18 @@
+#!/usr/bin/python3
+
+import sys, numpy
+
+W=25
+H=6
+
+px = sys.stdin.readline().strip()
+sz = W * H
+b = [2] * sz
+for i in range(len(px)):
+    if b[i % sz] == 2:
+        b[i % sz] = int(px[i])
+
+for y in range(H):
+    for x in range(W):
+        print("*" if b[y * W + x] == 1 else " ", end="")
+    print()

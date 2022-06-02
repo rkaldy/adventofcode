@@ -1,0 +1,82 @@
+#!/usr/bin/python3
+
+import sys, numpy as np
+from collections import defaultdict
+from pylib.point import *
+from pylib.search import *
+
+
+b = []
+p = {}
+m = {}
+start = None
+end = None
+
+def setPortal(x, y, lab):
+    global p, m, start, end
+    if lab == "AA":
+        start = Point(x, y)
+    elif lab == "ZZ":
+        end = Point(x, y)
+    elif lab in p:
+        if x == 2 or x == len(b[0])-4 or y == 2 or y == len(b)-4:
+            z = -1
+        else:
+            z = 1
+        m[p[lab]] = Point3(x, y, -z)
+        m[Point(x, y)] = Point3(p[lab].x, p[lab].y, z)
+    else:
+        p[lab] = Point(x, y)
+
+
+def read():
+    for line in sys.stdin:
+        b.append(line)
+    b.append(' ' * len(b[0]))
+
+    for y, r in enumerate(b):
+        for x, c in enumerate(r):
+            if c >= 'A' and c <= 'Z':
+                d = b[y][x+1]
+                if d >= 'A' and d <= 'Z':
+                    if b[y][x-1] == '.':
+                        setPortal(x-1, y, c+d)
+                    else:
+                        setPortal(x+2, y, c+d)
+                d = b[y+1][x]
+                if d >= 'A' and d <= 'Z':
+                    if b[y-1][x] == '.':
+                        setPortal(x, y-1, c+d)
+                    else:
+                        setPortal(x, y+2, c+d)
+
+def incid2(p):
+    for d in DIR:
+        q = p + d
+        if b[q.y][q.x] == '.':
+            yield q
+   
+def makeGraph():
+    g = {}
+    nodes = set(m.keys())
+    nodes.add(start)
+    nodes.add(end)
+    for s in nodes:
+        g[s] = {}
+        for e, d in search_breadth_all(s, nodes, incid2):
+            g[s][e] = d
+    return g
+
+def incid3(p):
+    p2 = Point(p.x, p.y)
+    for q, d in g[p2].items():
+        yield Point3(q.x, q.y, p.z), d
+    if p2 in m:
+        q = m[p2] + Point3(0, 0, p.z)
+        if q.z >= 0:
+            yield q, 1
+
+read()
+g = makeGraph()
+ret = dijkstra(Point3(start.x, start.y, 0), Point3(end.x, end.y, 0), incid3, log=True)
+print(ret)

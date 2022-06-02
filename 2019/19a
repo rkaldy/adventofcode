@@ -1,0 +1,19 @@
+#!/usr/bin/python3
+
+import sys, numpy as np
+from collections import defaultdict
+from recordclass import recordclass
+from intcode import *
+from pylib.point import *
+
+code = Intcode.readcode()
+
+ret = 0
+for y in range(50):
+    for x in range(50):
+        o = Intcode.compute(code, [x, y])
+        if o == 1:
+            ret += 1
+        print("#" if o == 1 else ".", end="")
+    print()
+print(ret)

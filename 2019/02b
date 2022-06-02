@@ -1,0 +1,30 @@
+#!/usr/bin/python3
+
+import sys, numpy
+from collections import defaultdict
+from recordclass import recordclass
+
+ps = [int(s) for s in sys.stdin.readline().strip().split(",")]
+
+for n in range(100):
+    for v in range(100):
+        p = ps.copy()
+        p[1] = n
+        p[2] = v
+        
+        i = 0
+        while True:
+            if (p[i] == 1):
+                p[p[i+3]] = p[p[i+1]] + p[p[i+2]]
+            elif (p[i] == 2):
+                p[p[i+3]] = p[p[i+1]] * p[p[i+2]]
+            elif (p[i] == 99):
+                break
+            else:
+                print("ERROR n=%i v=%i i=%i P=%s" % (n, v, i, str(p)))
+                sys.exit(1)
+            i += 4
+        
+        if p[0] == 19690720:
+            print(n*100+v)
+            sys.exit(0)

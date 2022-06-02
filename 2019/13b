@@ -1,0 +1,37 @@
+#!/usr/bin/python3
+
+import sys, itertools
+from intcode import *
+
+W=45
+H=26
+b = [0]*W*H
+TILES=[ " ", "█", "#", "_", "o" ]
+
+code = Intcode.readcode("13.in")
+code[0] = 2
+c = Intcode(code)
+
+out = c.runInter()
+for i in range(0, len(out), 3):
+    x, y, t = out[i:i+3]
+    if t == 3:
+        px = x
+
+out = c.runInter(0)
+while out != None:
+    for i in range(0, len(out), 3):
+        x, y, t = out[i:i+3]
+        if x == -1 and y == 0:
+            score = t
+            print(t)
+        elif t == 3:
+            px = x
+        elif t == 4:
+            if x > px:
+                js = 1
+            elif x < px:
+                js = -1
+            else:
+                js = 0
+    out = c.runInter(js)

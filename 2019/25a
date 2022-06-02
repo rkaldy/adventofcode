@@ -1,0 +1,26 @@
+#!/usr/bin/python3
+
+import sys
+from intcode import *
+
+c = Intcode(filename="25.in")
+with open("25.code") as f:
+    for cmd in f:
+        print(c.runAsc(cmd.strip()))
+#while True:
+#    print(c.runAsc(input()))
+
+inv = ["wreath", "space heater", "coin", "pointer", "dehydrated water", "astrolabe", "festive hat", "prime number"]
+for q in range(256):
+    print(q)
+    for i in range(8):
+        if q & (1 << i):
+            c.runAsc("take " + inv[i])
+    out = c.runAsc("south")
+    if "ejected" not in out:
+        print(out)
+        print([inv[i] for i in range(8) if q & 1<<i])
+        break
+    for i in range(8):
+        if q & (1 << i):
+            c.runAsc("drop " + inv[i])

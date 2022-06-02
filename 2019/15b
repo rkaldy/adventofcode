@@ -1,0 +1,59 @@
+#!/usr/bin/python3
+
+import sys, numpy as np
+from collections import defaultdict
+from recordclass import recordclass
+from intcode import *
+from pylib.point import *
+from copy import *
+
+comp = Intcode()
+DIR = (None, Point(0, -1), Point(0, 1), Point(-1, 0), Point(1, 0))
+State = recordclass("State", "pos comp")
+
+def generate(init):
+    b = { Point(0, 0): 0 }
+    s = [ init ]
+    while True:
+        ns = []
+        #print("step=%i" % steps)
+        for p in s:
+            for d in range(1, 5):
+                if p.pos + DIR[d] in b:
+                    continue
+                pp = deepcopy(p)
+                pp.pos += DIR[d]
+                o = pp.comp.runInter(d)
+                #print("%i : %s->%s : %i" % (d, p.pos, pp.pos, o))
+                b[pp.pos] = o
+                if o == 2:
+                    ret = pp.pos
+                if o != 0:
+                    ns.append(pp)
+        if len(ns) == 0:
+            return b, ret
+        s = ns
+
+def spread(b, init):
+    s = [ init ]
+    u = set()
+    steps = 0
+    while True:
+        ns = []
+        print("step=%i: %s" % (steps, s))
+        for p in s:
+            u.add(p)
+            for d in range(1, 5):
+                pp = p + DIR[d]
+                if pp in u or b[pp] == 0:
+                    continue
+                ns.append(pp)
+        if len(ns) == 0:
+            return steps
+        steps += 1
+        s = ns
+
+b, tank = generate(State(Point(0, 0), comp))
+print(tank)
+ret = spread(b, tank)
+print(ret)

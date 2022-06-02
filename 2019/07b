@@ -1,0 +1,24 @@
+#!/usr/bin/python3
+
+import sys, numpy
+from itertools import *
+from intcode import Intcode
+
+code = Intcode.readcode()
+ampl = [Intcode(code) for i in range(5)]
+sigmax = 0
+for phase in permutations(range(5, 10)):
+    for i, a in enumerate(ampl):
+        a.reset()
+        a.pushInput(phase[i])
+    sig = 0
+    i = 0
+    while not ampl[i].stopped:
+        sig = ampl[i].runInter(sig)
+        i = (i + 1) % 5
+    if sig > sigmax:
+        sigmax = sig
+        phmax = list(phase)
+
+print(phmax)
+print(sigmax)

@@ -1,0 +1,64 @@
+#!/usr/bin/python3
+
+import sys, numpy
+from collections import defaultdict
+from recordclass import recordclass
+
+lower = "156218"
+upper = "652527"
+#lower="010"
+#upper="230"
+D=10
+L=len(lower)
+
+
+def comb(n, k):
+    c = 1
+    for i in range(k):
+        c *= n-i
+        c //= i+1
+    return c
+
+def combr(n, k):
+    c = comb(n+k-1, k)
+    print("  combr(%i,%i)=%i" % (n,k,c))
+    return c
+
+def pw(n, k):
+    c = comb(n+k-1, k) - comb(n, k)
+    print("  pw(%i,%i)=%i" % (n,k,c))
+    return c
+
+def pwpref(lastd, preflen):
+    print("pwpref(%i,%i)" % (lastd, preflen))
+    c = combr(D-lastd, L-preflen-1) + pw(D-lastd-1, L-preflen)
+    print("pwpref=%i" % c)
+    return c
+
+ret = 0
+
+oldd = -1
+for i in range(L):
+    d = int(lower[i])
+    if d < oldd:
+        ret += pwpref(oldd, i)
+        break
+    print("i=%i d=%i" % (i, d))
+    for j in range(d+1, D):
+        ret += pwpref(j, i+1)
+    oldd = d
+
+print("\nret=%i\n" % ret)
+
+oldd = -1
+for i in range(L):
+    d = int(upper[i])
+    if d < oldd:
+        ret -= pwpref(oldd, i)
+        break
+    print("i=%i d=%i" % (i, d))
+    for j in range(d+1, D):
+        ret -= pwpref(j, i+1)
+    oldd = d
+
+print(ret)

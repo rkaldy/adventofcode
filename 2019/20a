@@ -1,0 +1,62 @@
+#!/usr/bin/python3
+
+import sys, numpy as np
+from collections import defaultdict
+from pylib.point import *
+from pylib.search import *
+
+
+b = []
+p = {}
+m = {}
+start = None
+end = None
+
+def setPortal(x, y, lab):
+    global p, m, start, end
+    if lab == "AA":
+        start = Point(x, y)
+    elif lab == "ZZ":
+        end = Point(x, y)
+    elif lab in p:
+        m[p[lab]] = Point(x, y)
+        m[Point(x, y)] = p[lab]
+    else:
+        p[lab] = Point(x, y)
+
+
+def read():
+    for line in sys.stdin:
+        b.append(line)
+    b.append(' ' * len(b[0]))
+
+    for y, r in enumerate(b):
+        for x, c in enumerate(r):
+            if c >= 'A' and c <= 'Z':
+                d = b[y][x+1]
+                if d >= 'A' and d <= 'Z':
+                    if b[y][x-1] == '.':
+                        setPortal(x-1, y, c+d)
+                    else:
+                        setPortal(x+2, y, c+d)
+                d = b[y+1][x]
+                if d >= 'A' and d <= 'Z':
+                    if b[y-1][x] == '.':
+                        setPortal(x, y-1, c+d)
+                    else:
+                        setPortal(x, y+2, c+d)
+
+def incid(p):
+    for d in DIR:
+        q = p + d
+        if b[q.y][q.x] == '.':
+            yield q
+    if p in m:
+        yield m[p]
+
+read()
+print(start, end)
+print(m)
+ret = search_breadth(start, end, incid, True)
+print(ret)
+ 

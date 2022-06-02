@@ -1,0 +1,10 @@
+0: goto 17
+1: e = 1
+2: f = 1
+4: if (e * f == d) a += d
+8: f++
+9: if (f <= d) goto 4
+12: e++
+13: if (e <= d) goto 2
+16: goto 32
+32: 

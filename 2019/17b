@@ -1,0 +1,17 @@
+#!/usr/bin/python3
+
+import sys, numpy as np
+from intcode import *
+from pylib.point import *
+
+code = Intcode.readcode()
+code[0] = 2
+comp = Intcode(code)
+print(comp.runAsc())
+print(comp.runAsc("A,B,A,C,B,A,C,B,A,C"))
+print(comp.runAsc("L,12,L,12,L,6,L,6"))
+print(comp.runAsc("R,8,R,4,L,12"))
+print(comp.runAsc("L,12,L,6,R,12,R,8"))
+ret = comp.runAsc("n")
+print(ret[:-1])
+print(ord(ret[-1]))

@@ -1,0 +1,27 @@
+#!/usr/bin/python3
+
+import sys, numpy
+from collections import defaultdict
+from intcode import *
+from pylib.point import *
+ 
+
+comp = Intcode()
+b = defaultdict(int)
+p, d = Point(0, 0), 0
+ci = 0
+while not comp.stopped:
+    co, t = comp.runInter(ci)
+    b[p] = co
+    #print(c, t, p, d, len(b), b)
+    if t == 0:
+        d = (d + 1) % 4
+    else:
+        d = (d - 1) % 4
+    p += DIR[d]
+    if p in b:
+        ci = b[p]
+    else:
+        ci = 0
+
+print(len(b))

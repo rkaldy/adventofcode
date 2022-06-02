@@ -1,0 +1,66 @@
+#!/usr/bin/python3
+
+import sys, numpy as np
+from intcode import *
+
+def mem(off, mode):
+    global c, pi, rb
+    if mode[off-1] == 0:
+        return ":%i" % c[pi+off]
+    elif mode[off-1] == 1:
+        return "%i" % c[pi+off]
+    elif mode[off-1] == 2:
+        return ":rb+%i" % c[pi+off]
+
+c = Intcode.readcode()
+pi = 0
+while pi < len(c):
+    p = c[pi]
+    ins = p % 100
+    mode = [p // 100 % 10, p // 1000 % 10, p // 10000 % 10]
+    print("[%i]  " % pi, end="")
+    if ins == 1:
+        print("%s = %s + %s" % (mem(3, mode), mem(1, mode), mem(2, mode)))
+        pi += 4
+    elif ins == 2:
+        print("%s = %s * %s" % (mem(3, mode), mem(1, mode), mem(2, mode)))
+        pi += 4
+    elif ins == 3:
+        print("input %s" % mem(1, mode))
+        pi += 2
+    elif ins == 4:
+        print("output %s" % mem(1, mode))
+        pi += 2
+    elif ins == 5:
+        if mem(1, mode) != 0:
+            if mode[1] == 2 and c[pi+2] == 0:
+                print("return")
+            else:
+                print("goto %s" % mem(2, mode))
+        else:
+            print("if %s != 0 goto %s" % (mem(1, mode), mem(2, mode)))
+        pi += 3
+    elif ins == 6:
+        if mem(1, mode) == 0:
+            if mode[1] == 2 and c[pi+2] == 0:
+                print("return")
+            else:
+                print("goto %s" % mem(2, mode))
+        else:
+            print("if %s == 0 goto %s" % (mem(1, mode), mem(2, mode)))
+        pi += 3
+    elif ins == 7:
+        print("%s = %s < %s" % (mem(3, mode), mem(1, mode), mem(2, mode)))
+        pi += 4
+    elif ins == 8:
+        print("%s = %s == %s" % (mem(3, mode), mem(1, mode), mem(2, mode)))
+        pi += 4
+    elif ins == 9:
+        print("rb += %s" % (mem(1, mode)))
+        pi += 2
+    elif ins == 99:
+        print("stop")
+        pi += 1
+    else:
+        print(p)
+        pi += 1

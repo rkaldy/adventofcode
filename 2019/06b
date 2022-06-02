@@ -1,0 +1,16 @@
+#!/usr/bin/python3
+import sys
+from pylib.search import *
+
+graph = {}
+for line in sys.stdin:
+    a, b = line.strip().split(")")
+    if b == "YOU":
+        start = a
+    elif b == "SAN":
+        end = a
+    else:
+        graph.setdefault(a, []).append(b)
+        graph.setdefault(b, []).append(a)
+
+print(search_breadth(start, end, lambda a: graph[a], log=True))

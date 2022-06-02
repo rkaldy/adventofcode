@@ -1,0 +1,58 @@
+#!/usr/bin/python3
+
+import sys, numpy as np
+from collections import defaultdict
+from recordclass import recordclass
+from pylib.point import *
+
+t = 0
+i = 0
+for line in sys.stdin:
+    for c in line.strip():
+        if c == '#':
+            t += 1 << i
+        i += 1
+
+def gett(t, p):
+    if p.x < 0 or p.x >= 5 or p.y < 0 or p.y >= 5:
+        return False
+    else:
+        return t & (1 << (p.y * 5 + p.x)) != 0
+
+def sett(p, v):
+    if v:
+        return 1 << (p.y * 5 + p.x)
+    else:
+        return 0
+
+def log(t):
+    for p.y in range(5):
+        for p.x in range(5):
+            print('#' if gett(t, p) else '.', end="")
+        print()
+    print()
+
+p = Point(0, 0)
+u = set()
+while True:
+    u.add(t)
+    t2 = 0
+    for p.y in range(5):
+        for p.x in range(5):
+            adj = 0
+            for d in DIR:
+                if gett(t, p + d):
+                    adj += 1
+            c = gett(t, p)
+            if c and adj == 1:
+                t2 |= sett(p, True)
+            elif not c and (adj == 1 or adj == 2):
+                t2 |= sett(p, True)
+            else:
+                t2 |= sett(p, False)
+    t = t2
+    if t in u:
+        break
+    log(t)
+
+print(t)

@@ -1,0 +1,10 @@
+#!/usr/bin/python3
+
+import sys, numpy
+from collections import defaultdict
+from recordclass import recordclass
+
+mass = 0
+for line in sys.stdin:
+    mass += int(line) // 3 - 2
+print(mass)            

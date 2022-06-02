@@ -1,0 +1,30 @@
+#!/usr/bin/python3
+
+import sys, numpy as np
+from collections import defaultdict
+from recordclass import recordclass
+
+p = []
+v = []
+for line in sys.stdin:
+    p.append([int(s.lstrip("xyz=")) for s in line.strip("<>\n").split(", ")])
+    v.append([0, 0, 0])
+N = len(p)
+
+for s in range(1000):
+#    print("\nstep %i" % (s+1))
+    for i in range(N):
+        for j in range(N):
+            for d in range(3):
+                if p[i][d] > p[j][d]:
+                    v[i][d] -= 1
+                elif p[i][d] < p[j][d]:
+                    v[i][d] += 1
+
+    for i in range(N):
+        for d in range(3):
+            p[i][d] += v[i][d]
+#        print("pos=" + str(p[i]) + " vel=" + str(v[i]))
+
+e = sum([sum(np.absolute(p[i])) * sum(np.absolute(v[i])) for i in range(N)])
+print(e)
