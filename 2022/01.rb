@@ -18,4 +18,4 @@ while s = gets
 end
 update_max(a, max)
 
-puts max.sum
+puts max[0], max.sum
