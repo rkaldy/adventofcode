@@ -17,6 +17,10 @@ class Point
     @x == pt.x && @y == pt.y
   end
 
+  def ==(pt)
+    eql?(pt)
+  end
+
   def clone
     Point.new(@x, @y)
   end
