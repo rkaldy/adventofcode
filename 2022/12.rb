@@ -25,8 +25,8 @@ def parse(stream)
 end
 
 def pprint(board)
-  for y in 1...board.size - 1 do
-    for x in 1...board[0].size - 1 do
+  for y in 0...board.size do
+    for x in 0...board[0].size do
       d =   board[y][x]
       if d > 100 then
         print " . "
@@ -38,7 +38,7 @@ def pprint(board)
   end
 end
 
-def find(start, finish, board)
+def find(start, step_cond, finish_cond, board)
   dist = Array.new(board.size) { Array.new(board[0].size, 99999999) }
   dist[start.y][start.x] = 0
   queue = [start]
@@ -49,10 +49,10 @@ def find(start, finish, board)
     for p in queue do
       for d in DIR do
         q = p + d
-        if board[q.y][q.x] - board[p.y][p.x] <= 1 then
+        if step_cond.call(p, q) then
           if band < dist[q.y][q.x] then
             dist[q.y][q.x] = band
-            return band if q == finish
+            return band if finish_cond.call(q)
             nqueue.push(q)
           end
         end
@@ -64,4 +64,5 @@ end
 
 
 start, finish, board = parse($stdin)
-puts(find(start, finish, board))
+puts(find(start, ->(p, q) { board[q.y][q.x] - board[p.y][p.x] <= 1 }, ->(p) { p == finish }, board))
+puts(find(finish, ->(p, q) { board[q.y][q.x] != 99 && board[q.y][q.x] - board[p.y][p.x] >= -1 }, ->(p) { board[p.y][p.x] == 1 }, board))
