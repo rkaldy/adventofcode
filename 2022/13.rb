@@ -5,8 +5,8 @@ def compare(left, right)
     return left <=> right
   elsif left.class == Array && right.class == Array then
     for i in 0...[left.size, right.size].min do
-      comp = compare(left[i], right[i])
-      return comp if comp != 0
+      ret = compare(left[i], right[i])
+      return ret if ret != 0
     end
     return left.size <=> right.size
   elsif left.class == Integer then
@@ -30,5 +30,7 @@ end
 puts(ret_a)
 
 packets += [[[2]], [[6]]]
-puts(packets.inspect)
-
+packets.sort! {|left, right| compare(left, right)}
+ret_b = 1
+packets.each_with_index {|p, i| ret_b *= (i+1) if p == [[2]] || p == [[6]]}
+puts(ret_b)
