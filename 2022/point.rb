@@ -43,3 +43,40 @@ class Point
 end
 
 DIR = [Point.new(1, 0), Point.new(0, 1), Point.new(-1, 0), Point.new(0, -1)]
+
+
+class Array2d
+  attr_accessor :height, :width
+
+  def initialize(height, width, default=nil)
+    @height, @width = height, width
+    @arr = Array.new(height * width, default)
+  end
+
+  def self.from_a(arr)
+    Array2d.new(arr.size, arr[0].size, arr.flatten)
+  end
+
+  def put(pt, value)
+    @arr[pt.y * width + pt.x] = value
+  end
+
+  def get(pt)
+    @arr[pt.y * width + pt.x]
+  end
+
+  def to_s
+    sz = Math.log10(@arr.max).truncate + 1
+    for y in 0...@height do
+      for x in 0...@width do
+        n = @arr[y * width + x]
+        if n == nil then
+          print(" " * sz + ".")
+        else
+          printf(" %#{sz}i", n)
+        end
+      end
+      print("\n")
+    end
+  end
+end
