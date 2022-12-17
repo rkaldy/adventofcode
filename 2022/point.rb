@@ -17,12 +17,12 @@ class Point
     @x == pt.x && @y == pt.y
   end
 
-  def ==(pt)
-    eql?(pt)
-  end
-
   def clone
     Point.new(@x, @y)
+  end
+
+  def abs
+    Point.new(@x <=> 0, @y <=> 0)
   end
 
   def +(pt)
@@ -30,7 +30,7 @@ class Point
   end
 
   def -(pt)
-    Point.new(@x + pt.x, @y + pt.y)
+    Point.new(@x - pt.x, @y - pt.y)
   end
 
   def *(coef)
@@ -39,6 +39,10 @@ class Point
 
   def /(coef)
     Point.new(@x / coef, @y / coef)
+  end
+  
+  def ==(pt)
+    eql?(pt)
   end
 end
 
@@ -66,17 +70,26 @@ class Array2d
   end
 
   def to_s
-    sz = Math.log10(@arr.max).truncate + 1
-    for y in 0...@height do
-      for x in 0...@width do
-        n = @arr[y * width + x]
-        if n == nil then
-          print(" " * sz + ".")
-        else
-          printf(" %#{sz}i", n)
+    if @arr[0] === true || @arr[0] === false then
+      for y in 0...@height do
+        for x in 0...@width do
+          print(@arr[y * width + x] ? "#" : ".")
         end
+        print("\n")
       end
-      print("\n")
+    else
+      sz = Math.log10(@arr.max).truncate + 1
+      for y in 0...@height do
+        for x in 0...@width do
+          n = @arr[y * width + x]
+          if n == nil then
+            print(" " * sz + ".")
+          else
+            printf(" %#{sz}i", n)
+          end
+        end
+        print("\n")
+      end
     end
   end
 end
