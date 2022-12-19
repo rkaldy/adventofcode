@@ -21,7 +21,7 @@ class Point
     Point.new(@x, @y)
   end
 
-  def abs
+  def sgn
     Point.new(@x <=> 0, @y <=> 0)
   end
 

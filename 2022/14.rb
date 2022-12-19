@@ -21,7 +21,7 @@ def parse(stream)
   for rock in rocks do
     for i in 1...rock.size do
       p = rock[i-1] - orig
-      d = (rock[i] - rock[i-1]).abs
+      d = (rock[i] - rock[i-1]).sgn
       while p != rock[i] - orig do
         p += d
         board.put(p, true)
