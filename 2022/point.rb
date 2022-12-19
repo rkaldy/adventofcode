@@ -69,6 +69,12 @@ class Array2d
     @arr[pt.y * width + pt.x]
   end
 
+  def expand_y(height, default=nil)
+    return if height <= @height
+    @arr.append(*([default] * width * (height - @height)))
+    @height = height
+  end
+
   def to_s
     if @arr[0] === true || @arr[0] === false then
       for y in 0...@height do
