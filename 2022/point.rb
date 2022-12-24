@@ -40,6 +40,10 @@ class Point
   def /(coef)
     Point.new(@x / coef, @y / coef)
   end
+
+  def %(pt)
+    Point.new(@x % pt.x, @y % pt.y)
+  end
   
   def ==(pt)
     eql?(pt)
@@ -52,13 +56,15 @@ DIR = [Point.new(1, 0), Point.new(0, 1), Point.new(-1, 0), Point.new(0, -1)]
 class Array2d
   attr_accessor :height, :width
 
-  def initialize(height, width, default=nil)
-    @height, @width = height, width
-    @arr = Array.new(height * width, default)
-  end
-
-  def self.from_a(arr)
-    Array2d.new(arr.size, arr[0].size, arr.flatten)
+  def initialize(height, width=nil, default=nil)
+    if height.class == Array then
+      @height = height.size
+      @width = height[0].size
+      @arr = height.flatten
+    else
+      @height, @width = height, width
+      @arr = Array.new(height * width, default)
+    end
   end
 
   def put(pt, value)
