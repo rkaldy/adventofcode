@@ -81,6 +81,10 @@ class Array2d
     @height = height
   end
 
+  def fill(val)
+    @arr.fill(val)
+  end
+
   def to_s
     if @arr[0] === true || @arr[0] === false then
       for y in 0...@height do
